@@ -167,3 +167,7 @@ Route Group은 접근 권한을 제한하지 않으므로 인증·권한 검사�
 - 기본 폴더 구조 준비
 - 공통 API 요청 모듈은 역할 정의 단계
 - API·인증 연동 및 공통 설정 검증은 후속 작업
+
+
+
+공통 API·목록·시간·리뷰 확정 기준은 [COMMON_API_CONTRACT.md](docs/COMMON_API_CONTRACT.md)를 확인합니다. 정책 확정과 실제 구현 상태는 진행 문서에서 구분합니다.
