@@ -1,36 +1,169 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Enjoy Frontend
 
-## Getting Started
+Enjoy 프로젝트의 프론트엔드 저장소입니다.  
+Next.js App Router를 사용하며 페이지, 기능별 코드, 공통 코드를 분리하여 관리합니다.
 
-First, run the development server:
+## 기술 스택
+
+| 구분 | 기술 |
+| --- | --- |
+| 언어 | TypeScript 5.9.3 |
+| 프레임워크 | Next.js 16.4.6 · App Router |
+| UI 라이브러리 | React 19.3.0 |
+| 스타일링 | Tailwind CSS 4.3.3 |
+| 실행 환경 | Node.js 24.16.0 |
+| 패키지 관리 | npm 11.13.0 |
+| 코드 검사 | ESLint 9.39.5 |
+| 개발 도구 | VS Code |
+| 형상 관리 | Git · GitHub |
+
+패키지 설치 버전은 `package-lock.json`을 기준으로 합니다.
+
+## 시작하기
+
+### 1. 저장소 복제
+
+GitHub의 **Code** 메뉴에서 저장소 주소를 복사하여 실행합니다.
+
+```bash
+git clone <저장소 주소>
+cd <프로젝트 폴더>
+```
+
+### 2. 환경변수 설정
+
+프로젝트 최상위에 `.env.local` 파일을 생성합니다.
+- 파일 이름이 `.env.local.txt`가 되지 않도록 확인합니다.
+- `.env.local`은 Git에 올리지 않습니다.
+- `.env.example`에는 공유 가능한 설정 예시만 작성합니다.
+- `NEXT_PUBLIC_` 변수는 브라우저에 공개되므로 비밀번호·비밀키를 넣지 않습니다.
+- 환경변수 변경 후 개발 서버를 다시 실행합니다.
+
+### 3. 개발 서버 실행
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`localhost`는 각자의 컴퓨터를 의미합니다. 백엔드의 CORS 허용 주소는 실제 프론트 실행 주소와 일치해야 합니다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 실행 명령
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| 명령 | 설명 |
+| --- | --- |
+| `npm ci` | 잠금 파일 기준 의존성 설치 |
+| `npm run dev` | 개발 서버 실행 |
+| `npm run lint` | 코드 검사 |
+| `npm run build` | 배포용 빌드 |
+| `npm run start` | 빌드된 앱 실행 |
 
-## Learn More
+`npm run start`는 빌드 완료 후 실행합니다.  
+PowerShell 실행 정책 오류가 발생하면 `npm` 대신 `npm.cmd`를 사용합니다.
 
-To learn more about Next.js, take a look at the following resources:
+## 폴더 구조
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+src/
+├── app/          # 페이지·레이아웃·라우팅
+├── features/     # 기능별 코드
+└── lib/          # 공통 API 클라이언트·외부 라이브러리 설정
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+기능별 폴더는 필요한 경우 다음과 같이 구성합니다.
 
-## Deploy on Vercel
+```text
+features/
+└── auth/
+    ├── components/   # 인증 기능 전용 UI
+    ├── hooks/        # 인증 관련 상태·동작
+    ├── services/     # 인증 API 호출
+    ├── types/        # 인증 관련 타입
+    └── utils/        # 인증 관련 보조 함수
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 작성 기준
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `app`에는 페이지·레이아웃·라우팅 코드를 작성합니다.
+- 실제 기능 로직은 `features`로 분리합니다.
+- 특정 기능에서만 사용하는 코드는 해당 기능 폴더에 둡니다.
+- `lib`에는 공통 요청 도구와 외부 라이브러리 설정을 둡니다.
+- 기능별 `services`는 공통 요청 도구를 사용하여 실제 API를 호출합니다.
+- 공통 코드의 위치가 애매하면 팀원과 논의합니다.
+- 폴더는 실제로 필요할 때 추가합니다.
+
+### 페이지 경로 예시
+
+```text
+app/
+├── (auth)/
+│   └── login/
+│       └── page.tsx   # /login
+├── admin/
+│   └── page.tsx       # /admin
+├── layout.tsx        # 공통 레이아웃
+└── page.tsx          # /
+```
+
+`(auth)`처럼 괄호로 감싼 Route Group 이름은 URL에 포함되지 않습니다.  
+Route Group은 접근 권한을 제한하지 않으므로 인증·권한 검사는 별도로 구현합니다.
+
+## 개발 규칙
+
+### 네이밍
+
+| 대상 | 규칙 | 예시 |
+| --- | --- | --- |
+| 변수·함수 | camelCase | `getUserInfo` |
+| 컴포넌트·타입 | PascalCase | `LoginForm`, `UserResponse` |
+| 컴포넌트 파일 | PascalCase | `LoginForm.tsx` |
+| 커스텀 훅 | use + camelCase | `useAuth` |
+| 공통 상수 | UPPER_SNAKE_CASE | `MAX_PAGE_SIZE` |
+
+`page.tsx`, `layout.tsx` 등 Next.js 지정 파일은 해당 이름을 사용합니다.
+
+### 코드 작성
+
+- 함수형 컴포넌트와 화살표 함수를 기본으로 사용합니다.
+- `var` 대신 `const`, `let`을 사용합니다.
+- Props와 API 요청·응답 타입을 정의합니다.
+- `any`와 불필요한 타입 단언을 지양합니다.
+- 클라이언트 상태·이벤트·브라우저 API가 필요한 경우에만 `"use client"`를 사용합니다.
+- 기존 공통 코드와 컴포넌트를 먼저 확인하고 재사용합니다.
+- 주석에는 역할이나 구현 이유를 작성합니다.
+- 사용하지 않는 코드와 디버깅 로그를 제거합니다.
+
+### 스타일·사용성
+
+- Tailwind CSS와 공통 스타일을 사용합니다.
+- 공통 색상·글꼴·간격 기준을 우선합니다.
+- 모바일과 데스크톱 화면을 확인합니다.
+- 로딩·빈 데이터·오류 상태를 구분합니다.
+- 입력 요소에는 label을, 아이콘 버튼에는 접근 가능한 이름을 제공합니다.
+
+### API·보안
+
+- 공통 API 요청 모듈의 위치는 `src/lib/api.ts`입니다.
+- API 응답 형식과 인증 방식은 백엔드 담당자와 맞춥니다.
+- 확인하지 않은 필드나 오류 코드를 추측하지 않습니다.
+- 인증 토큰·쿠키 처리는 공통 인증 로직으로 관리합니다.
+- 비밀번호·토큰·개인정보를 코드나 로그에 남기지 않습니다.
+- 개인 환경변수 파일과 비밀값은 커밋하지 않습니다.
+
+## 작업 완료 체크리스트
+
+- [ ] 개발 서버에서 변경 사항 확인
+- [ ] `npm run lint` 통과
+- [ ] `npm run build` 통과
+- [ ] 환경변수·비밀값의 커밋 포함 여부 확인
+- [ ] 불필요한 코드와 로그 제거
+- [ ] 변경한 설정과 실행 방법 문서 반영
+- [ ] 미검증 사항을 PR에 기록
+
+## 개발 상태
+
+현재 프로젝트 초기 구성 단계입니다.
+
+- 기본 프로젝트 생성 및 첫 Push 완료
+- 기본 폴더 구조 준비
+- 공통 API 요청 모듈은 역할 정의 단계
+- API·인증 연동 및 공통 설정 검증은 후속 작업
