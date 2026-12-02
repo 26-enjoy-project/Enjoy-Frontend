@@ -34,3 +34,6 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+공통 API·목록·시간·리뷰 확정 기준은 [COMMON_API_CONTRACT.md](docs/COMMON_API_CONTRACT.md)를 확인합니다. 정책 확정과 실제 구현 상태는 진행 문서에서 구분합니다.
